@@ -171,7 +171,7 @@
   * 装飾用ネジ不要の場合は装飾用ネジ無しのケースを使用する
   * M3ネジはセルフタップでねじ込む
   * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/e45beb77-ee3f-4155-af23-9ba7a3f20afd>
-
+* 背面は自然な対流で放熱するため、フタはありません
 
 # 操作方法
 ## 電源ON
