@@ -38,6 +38,7 @@
 # 作り方
 * **注意**
   * 2023年8月現在のセットアップ方法であり、将来Raspberry Pi OSや各種ライブラリのバージョンアップ等により変更される場合がある
+  * 日本気象協会tenki.jp様のHPの仕様変更やサービス終了した場合、雨雲レーダー端末は使用できなくなる可能性がある
   * ラズパイの詳細なセットアップ方法は、公式サイトや有志の情報サイトも参考にしてください
 ## ラズパイセットアップ
 * Raspberry Pi Imager で Raspberry Pi OS with desktop 32bit (bullseye) をSDカードに書き込む
@@ -61,8 +62,35 @@ $ pip3 install adafruit-circuitpython-rgb-display
 $ pip3 install bs4
 ```
 ## ソースコード配置と設定
+初期ユーザーのhomeなど、任意のディレクトリにソースコードをクローンする
+```
+$ git clone https://github.com/rsna6ce/weather_radar_lcd.git
+```
+weather_radar_lcd.pyをエディタで開き、29行目付近のコンフィグレーションを設定する
+```
+#### user configurations ####
+URL_HP = 'https://tenki.jp/radar/3/15/'
+URL_IMG = 'https://imageflux.tenki.jp/large/static-images/radar/{0:04}/{1:02}/{2:02}/{3:02}/{4:02}/00/pref-15-large.jpg'
+...
+```
+* URL_HP
+  * レーダー画像が表示されているHPのURL
+  * 全国のページ https://tenki.jp/radar/ にアクセスし、中段付近「各地の雨雲レーダー(実況)」から、雨雲レーダー端末に表示したい地方や県のリンクをクリック
+  * 移動したページのURLをセットする
+* URL_IMG
+  * URL_HPにアクセスし、レーダー画像が表示されているところを右クリックし、画像アドレスをコピーする
+  * コピーした画像アドレスの/区切りの末尾、ファイル名部分をURL_IMGのファイル名部分(pref-15-large.jpgのところ)にセットする
+  * 千葉県の場合、`pref-15-large.jpg` (15が県の番号）
+  * 関東甲信地方の場合、`area-3-large.jpg`（3が地方の番号）
+``
 
 ## 自動起動設定
+ラズパイの電源が起動したときにプログラムが自動起動するように設定する
+```
+$ crontab -e
+```
+cronを設定するエディタが立ち上がる（nanoの例）
+
 ## 組み立て配線
 
 # 操作方法
