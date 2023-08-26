@@ -3,8 +3,9 @@
 
 * weather_radar_lcdは、雨雲レーダー画像を表示する端末です
 * 使用は日本国内専用です
-* 雨雲レーダー画像は、日本気象協会tenki.jp様の雨雲レーダー画像をウェブブラウザでアクセスし、スクリーンショットと撮って内蔵ストレージに格納しています
-* 雨雲レーダー画像を動画再生するときは、内蔵ストレージの画像を動画として再生しています
+* 雨雲レーダー画像は、日本気象協会tenki.jp様のページにウェブブラウザでアクセスし、  
+雨雲レーダー画像のスクリーンショット撮って内蔵ストレージに格納しています
+* 雨雲レーダー画像を動画再生するときは、内蔵ストレージに格納した画像を動画として再生しています
 # 材料
 * Raspberry Pi 3 Model A+
   * 参考URL：https://amazon.co.jp/dp/B07KLW3DQC/
@@ -40,7 +41,13 @@
   * USBケーブルは前述のマイクロUSB-DIPアダプタに合わせて用意する（アダプタのTypeC型を選んだらTypeCケーブルを用意する）
     * 参考URL：https://amazon.co.jp/dp/B0711PVX6Z/
 # 筐体の3Dモデル
-* 
+* こちらからダウンロードして3Dプリンターでビルドしてください
+  * https://www.thingiverse.com/thing:6187637
+* モデル
+  * weather_radar_lcd2.stl
+    * 通常版（前面に装飾用のネジ穴が４つ空いていて作者はこちらが好き）
+  * weather_radar_lcd2_without_front_screw.stl
+    * 装飾用ネジ穴なし版
 # 作り方
 * **注意**
   * 2023年8月現在のセットアップ方法であり、将来Raspberry Pi OSや各種ライブラリのバージョンアップ等により変更される場合がある
@@ -48,6 +55,7 @@
   * ラズパイの詳細なセットアップ方法は、公式サイトや有志の情報サイトも参考にしてください
   * 難易度は、ラズパイ工作経験がある方には楽勝。ラズパイ初見で全く分からないという方には難しい。といったレベル
 ## ラズパイセットアップ
+* Raspberry PiのCPUにヒートシンクを貼り付ける
 * Raspberry Pi Imager で Raspberry Pi OS with desktop 32bit (bullseye) をSDカードに書き込む
   * https://www.raspberrypi.com/software/
 * Raspberry Pi OS のユーザーやWifi設定などを行う（詳細略）
@@ -138,11 +146,29 @@
 | 9 | Ground | Touch sw | GND |
 
 * マイクロUSB-DIPアダプタのGNDとVBUSはハンダ付けする
-  * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/42d121ee-3a7b-4a5d-bb09-5e8128e6eb5b>
 * TTP223 静電容量式 タッチ スイッチのGND, I/O, VCCはハンダ付けする
-  * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/73bf3fa2-5b76-4783-af07-5b2e6e7c192a>
+* <img width:320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/99f084f1-98bd-4de6-acfb-1d036e1e40c3>
 
 # 組み立て
+* 組み立て前に配線を済ませておく
+* ケースを3Dプリンターでビルドしておく
+* M2x6タッピングビスで液晶パネルを取り付ける
+  * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/95ad942a-3cbb-4b27-8dbf-a1e05d455acb>
+* Raspberry PiをM2x6タッピングビスで取り付ける
+  * 基板の上2本のみでとめているが静的な置物なので強度的には問題ないと考えている
+  * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/e485cc94-89b8-4cbe-9db7-bea21a5bd1c9>
+* タッチスイッチを上面のスロットにセットする
+  * TOUCHの刻印があるほうをケースの外側（上面）に向けてスロットに差し込む
+  * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/13822596-a55d-47e1-a05c-7ad3f484e0fc>
+* USBアダプタをM2x6タッピングビスで取り付ける
+  * ケースの右側、左側に穴があるのでどちらか選択する（写真は正面から見て右に取り付けた例）
+  * ネジが回しにくいが奥のネジから取り付けた方が比較的作業しやすい
+  * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/82640b2f-c39b-47f5-a0ac-0a67c993f549>
+* 正面の装飾用ネジM3x8を取り付ける（任意）
+  * 装飾用ネジ不要の場合は装飾用ネジ無しのケースを使用する
+  * M3ネジはセルフタップでねじ込む
+  * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/e45beb77-ee3f-4155-af23-9ba7a3f20afd>
+
 
 # 操作方法
 ## 電源ON
