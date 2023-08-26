@@ -39,9 +39,9 @@
   * USB電源は5V 2A以上出力可能なもの
     * 参考URL：https://amazon.co.jp/dp/B087313L6F/
   * USBケーブル
-    * 参考URL：https://amazon.co.jp/dp/B0711PVX6Z/
+    * 参考URL：https://amazon.co.jp/dp/B01ID1LWK4/
 # 筐体の3Dモデル
-* こちらからダウンロードして3Dプリンターでビルドしてください
+* Thingiverseサイトからダウンロードして3Dプリンターでビルドする
   * https://www.thingiverse.com/thing:6187637
 * モデル
   * weather_radar_lcd2.stl
