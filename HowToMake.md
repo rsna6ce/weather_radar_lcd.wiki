@@ -20,7 +20,7 @@
 * TFTインチ液晶ディスプレイ タッチパネル 240x320 SPI ILI9341
   * 参考URL：https://amazon.co.jp/dp/B08QRDXS5Y/
   * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/f98f4e84-48e6-4106-85ef-f314506f3002>　<br>　<br>
-* マイクロUSB-DIPアダプタ（TypeC型や同等品可）
+* マイクロUSB-DIPアダプタ（同等品可）
   * 参考URL：https://amazon.co.jp/dp/B084VPKVSZ/
   * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/3367d729-5a64-4a4f-8f5d-930cc5cb7b79>　<br>　<br>
 * TTP223 静電容量式 タッチ スイッチ（同等品可）
@@ -38,7 +38,7 @@
 * USB電源アダプタとUSBケーブル（同等品可）
   * USB電源は5V 2A以上出力可能なもの
     * 参考URL：https://amazon.co.jp/dp/B087313L6F/
-  * USBケーブルは前述のマイクロUSB-DIPアダプタに合わせて用意する（アダプタのTypeC型を選んだらTypeCケーブルを用意する）
+  * USBケーブル
     * 参考URL：https://amazon.co.jp/dp/B0711PVX6Z/
 # 筐体の3Dモデル
 * こちらからダウンロードして3Dプリンターでビルドしてください
@@ -121,6 +121,8 @@
    ```
 ## 配線
 * ジャンパ線で各デバイスのピンを接続する
+  * 配線のピンを間違えた状態で電源を入れると一発でデバイスが故障する場合もある
+  * 指差し呼称で接続が合っているか良く確認すること
 * ラズパイピン配置（参考）出典: [raspberrypi.org](https://www.raspberrypi.org/documentation/usage/gpio/)
 * <img width=640 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/687b129c-a3af-4ca9-8c3a-76dba8b16038>
 * 凡例
@@ -152,6 +154,7 @@
 # 組み立て
 * 組み立て前に配線を済ませておく
 * ケースを3Dプリンターでビルドしておく
+  * 前面の装飾用ネジ有り/無しモデルを選択する
 * M2x6タッピングビスで液晶パネルを取り付ける
   * <img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/95ad942a-3cbb-4b27-8dbf-a1e05d455acb>
 * Raspberry PiをM2x6タッピングビスで取り付ける
@@ -187,6 +190,22 @@
   * タッチスイッチを1回タッチすると電源が再度立ち上がる
   * またはUSBケーブルを抜き差しして電源を入れれば再度立ち上がる
 # Tips
+* エラー画面？
+  * コンフィグレーションURL_HPに設定したホームページアクセスに2回連続アクセス失敗するとエラー画面が表示される
+  * いずれアクセス成功したらエラーは解消される
+  * エラーが出ていたとしても内蔵ストレージに格納された雨雲レーダー画像を動画再生することは出来る（最新のレーダー画像とは限らない）
 * 画面消灯時間の設定
+  * 無操作で30分経過すると液晶のバックライトLEDが消灯する
+  * 消灯までの時間は、weather_radar_lcd.pyのuser configurationsのLED_OFF_MINUTEに設定された数値[分]で設定可能
 * レーダー画像収集時間の設定
+  * 雨雲レーダー画像は5分間隔120分のデータが格納されている
+  * 120分より前の画像ファイルは削除される
+  * 画像を格納する時間の長さは、weather_radar_lcd.pyのuser configurationsのIMAGE_CACHE_LENGTH_MINUTEの数値[分]で指定可能、最大120分
+  * 画像を格納する時間の感覚は、weather_radar_lcd.pyのuser configurationsのIMAGE_CACHE_INTERVAL_MINUTEの数値[分]で指定可能、5分または10分が設定可能
 * ログファイル
+  * 最大7日分のログファイルを格納している
+  * ファイル命名規則はlog/yyyymmdd.logとして格納されている
+  * sshなど外部からアクセスしてログファイルを確認することが出来る
+   ```
+   $ cat weather_radar_lcd/log/20230826.log
+   ```
