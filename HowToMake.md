@@ -1,5 +1,9 @@
 # 概要
+<img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/5db38017-281a-4d31-924a-e2a61c3e96f3>  
 
+* weather_radar_lcdは、雨雲レーダー画像を表示する端末です
+* 雨雲レーダー画像は、日本気象協会tenki.jp様の雨雲レーダー画像をウェブブラウザでアクセスし、スクリーンショットと撮って内蔵ストレージに格納しています
+* 雨雲レーダー画像を動画再生するときは、内蔵ストレージの画像を動画として再生しています
 # 材料
 * Raspberry Pi 3 Model A+
   * 参考URL：https://amazon.co.jp/dp/B07KLW3DQC/
@@ -25,14 +29,39 @@
 * M3x8 ネジ4本（同等品可、装飾用なので必須ではない）
   * 参考URL：https://amazon.co.jp/dp/B08QF799RS/
   * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/6784f4d6-79a6-47c5-9877-bd82854cb5f1>　<br>　<br>
-* USB電源アダプタとUSBケーブル
-  * USB電源は5V 2.4A出力可能なもの
-  * USBケーブルは前述のマイクロUSB-DIPアダプタに適合するものを用意する
+* USB電源アダプタとUSBケーブル（同等品可）
+  * USB電源は5V 2A以上出力可能なもの
+    * 参考URL：https://amazon.co.jp/dp/B087313L6F/
+  * USBケーブルは前述のマイクロUSB-DIPアダプタに合わせて用意する（アダプタのTypeC型を選んだらTypeCケーブルを用意する）
+    * 参考URL：https://amazon.co.jp/dp/B0711PVX6Z/
 
 # 作り方
+* **注意**
+  * 2023年8月現在のセットアップ方法であり、将来Raspberry Pi OSや各種ライブラリのバージョンアップ等により変更される場合がある
+  * ラズパイの詳細なセットアップ方法は、公式サイトや有志の情報サイトも参考にしてください
 ## ラズパイセットアップ
+* Raspberry Pi Imager で Raspberry Pi OS with desktop 32bit (bullseye) をSDカードに書き込む
+  * https://www.raspberrypi.com/software/
+* Raspberry Pi OS のユーザーやWifi設定などを行う（詳細略）
+* Raspberry Pi Configurationの設定
+  * Interfaces の SSH, SPI, I2C, Remote GPIO をONにしておく
 ## ライブラリインストール
+順にコマンドを実行する
+```
+$ sudo apt update
+$ sudo apt upgrade
+$ sudo apt -y install python3-dev python3-pip libgl1-mesa-dev libopenjp2-7-dev libavcodec-extra58 libavformat58 libswscale5 libgtk-3-dev liblapack3 libatlas-base-dev
+$ sudo python -m pip install --upgrade pip
+$ sudo pip3 install opencv-python==4.5.1.48
+$ sudo pip3 install -U numpy
+$ sudo apt install python3-selenium
+$ sudo apt install chromium-chromedriver
+$ pip3 install RPI.GPIO
+$ pip3 install adafruit-circuitpython-rgb-display
+$ pip3 install bs4
+```
 ## ソースコード配置と設定
+
 ## 自動起動設定
 ## 組み立て配線
 
@@ -41,3 +70,6 @@
 ## レーダー画像再生
 ## 電源OFF
 ## 電源再起動
+# Tips
+* 画面消灯時間の設定
+* レーダー画像収集時間の設定
