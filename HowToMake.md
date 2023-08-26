@@ -1,7 +1,8 @@
 # 概要
-<img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/5db38017-281a-4d31-924a-e2a61c3e96f3>  
+<img width=320 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/5db38017-281a-4d31-924a-e2a61c3e96f3>  
 
 * weather_radar_lcdは、雨雲レーダー画像を表示する端末です
+* 使用は日本国内専用です
 * 雨雲レーダー画像は、日本気象協会tenki.jp様の雨雲レーダー画像をウェブブラウザでアクセスし、スクリーンショットと撮って内蔵ストレージに格納しています
 * 雨雲レーダー画像を動画再生するときは、内蔵ストレージの画像を動画として再生しています
 # 材料
@@ -11,6 +12,10 @@
 * MicroSD 32GB (同等品可)
   * 参考URL：https://amazon.co.jp/dp/B07DVGCQP1/
   * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/64dab2ae-78bd-471d-9092-6e8224aec1b6>　<br>　<br>
+* Raspberry Pi CPU用 ヒートシンク（同等品可）
+  * 作者は少し大きめのものをCPUにのみ使用しているが、ラズパイ専用のヒートシンクでもOK
+  * 参考URL：https://amazon.co.jp/dp/B07HFQT47W/
+  * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/1dee8e69-71b8-4816-94eb-caab68eb2ce6>
 * TFTインチ液晶ディスプレイ タッチパネル 240x320 SPI ILI9341
   * 参考URL：https://amazon.co.jp/dp/B08QRDXS5Y/
   * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/f98f4e84-48e6-4106-85ef-f314506f3002>　<br>　<br>
@@ -34,12 +39,14 @@
     * 参考URL：https://amazon.co.jp/dp/B087313L6F/
   * USBケーブルは前述のマイクロUSB-DIPアダプタに合わせて用意する（アダプタのTypeC型を選んだらTypeCケーブルを用意する）
     * 参考URL：https://amazon.co.jp/dp/B0711PVX6Z/
-
+# 筐体の3Dモデル
+* 
 # 作り方
 * **注意**
   * 2023年8月現在のセットアップ方法であり、将来Raspberry Pi OSや各種ライブラリのバージョンアップ等により変更される場合がある
   * 日本気象協会tenki.jp様のHPの仕様変更やサービス終了した場合、雨雲レーダー端末は使用できなくなる可能性がある
   * ラズパイの詳細なセットアップ方法は、公式サイトや有志の情報サイトも参考にしてください
+  * 難易度は、ラズパイ工作経験がある方には楽勝。ラズパイ初見で全く分からないという方には難しい。といったレベル
 ## ラズパイセットアップ
 * Raspberry Pi Imager で Raspberry Pi OS with desktop 32bit (bullseye) をSDカードに書き込む
   * https://www.raspberrypi.com/software/
@@ -47,51 +54,95 @@
 * Raspberry Pi Configurationの設定
   * Interfaces の SSH, SPI, I2C, Remote GPIO をONにしておく
 ## ライブラリインストール
-順にコマンドを実行する
-```
-$ sudo apt update
-$ sudo apt upgrade
-$ sudo apt -y install python3-dev python3-pip libgl1-mesa-dev libopenjp2-7-dev libavcodec-extra58 libavformat58 libswscale5 libgtk-3-dev liblapack3 libatlas-base-dev
-$ sudo python -m pip install --upgrade pip
-$ sudo pip3 install opencv-python==4.5.1.48
-$ sudo pip3 install -U numpy
-$ sudo apt install python3-selenium
-$ sudo apt install chromium-chromedriver
-$ pip3 install RPI.GPIO
-$ pip3 install adafruit-circuitpython-rgb-display
-$ pip3 install bs4
-```
+* 順にコマンドを実行しながらライブラリインストールする（$は含めず1行ずつ）
+   ```
+   $ sudo apt update
+   $ sudo apt upgrade
+   $ sudo apt -y install python3-dev python3-pip libgl1-mesa-dev libopenjp2-7-dev libavcodec-extra58 libavformat58 libswscale5 libgtk-3-dev liblapack3 libatlas-base-dev
+   $ sudo python -m pip install --upgrade pip
+   $ sudo pip3 install opencv-python==4.5.1.48
+   $ sudo pip3 install -U numpy
+   $ sudo apt install python3-selenium
+   $ sudo apt install chromium-chromedriver
+   $ pip3 install RPI.GPIO
+   $ pip3 install adafruit-circuitpython-rgb-display
+   $ pip3 install bs4
+   ```
 ## ソースコード配置と設定
-初期ユーザーのhomeなど、任意のディレクトリにソースコードをクローンする
-```
-$ git clone https://github.com/rsna6ce/weather_radar_lcd.git
-```
-weather_radar_lcd.pyをエディタで開き、29行目付近のコンフィグレーションを設定する
-```
-#### user configurations ####
-URL_HP = 'https://tenki.jp/radar/3/15/'
-URL_IMG = 'https://imageflux.tenki.jp/large/static-images/radar/{0:04}/{1:02}/{2:02}/{3:02}/{4:02}/00/pref-15-large.jpg'
-...
-```
+* 初期ユーザーのhomeなど、任意のディレクトリにソースコードをクローンする
+   ```
+   $ git clone https://github.com/rsna6ce/weather_radar_lcd.git
+   ```
+* weather_radar_lcd.pyをエディタで開き、29行目付近のコンフィグレーションを設定する
+   ```
+   #### user configurations ####
+   URL_HP = 'https://tenki.jp/radar/3/15/'
+   URL_IMG = 'https://imageflux.tenki.jp/large/static-images/radar/{0:04}/{1:02}/{2:02}/{3:02}/{4:02}/00/pref-15-large.jpg'
+   ...
+   ```
 * URL_HP
   * レーダー画像が表示されているHPのURL
   * 全国のページ https://tenki.jp/radar/ にアクセスし、中段付近「各地の雨雲レーダー(実況)」から、雨雲レーダー端末に表示したい地方や県のリンクをクリック
   * 移動したページのURLをセットする
 * URL_IMG
   * URL_HPにアクセスし、レーダー画像が表示されているところを右クリックし、画像アドレスをコピーする
-  * コピーした画像アドレスの/区切りの末尾、ファイル名部分をURL_IMGのファイル名部分(pref-15-large.jpgのところ)にセットする
-  * 千葉県の場合、`pref-15-large.jpg` (15が県の番号）
-  * 関東甲信地方の場合、`area-3-large.jpg`（3が地方の番号）
-``
+  * コピーした画像アドレスの/区切りの末尾、ファイル名をURL_IMGのファイル名(pref-15-large.jpgのところ)にセットする
+    * ヒント：千葉県の場合、`pref-15-large.jpg` (15が県の番号）
+    * ヒント：関東甲信地方の場合、`area-3-large.jpg`（3が地方の番号）
 
 ## 自動起動設定
-ラズパイの電源が起動したときにプログラムが自動起動するように設定する
-```
-$ crontab -e
-```
-cronを設定するエディタが立ち上がる（nanoの例）
+* ラズパイの電源が起動したときにプログラムが自動起動するように設定する
+    ```
+   $ crontab -e
+   ```
+* cronを設定するエディタを選択してからエディタが立ち上がる  
+一番下に新しい行を追加する  
+ユーザーのhomeにweather_radar_lcdをクローンした場合の例
+   ```
+   @reboot bash /home/[ユーザー名]/weather_radar_lcd/run_weather_radar_lcd.sh
+   ```
+* シャットダウン用のバックグラウンドのプログラムを起動登録する
+   ```
+   $ sudo crontab -e
+   ```
+* cronを設定するエディタを選択してからエディタが立ち上がる  
+一番下に新しい行を追加する  
+ユーザーのhomeにweather_radar_lcdをクローンした場合の設定例
+   ```
+   @reboot python3 /home/[ユーザー名]/weather_radar_lcd/tools/udp_shutdown.py
+   ```
+## 配線
+* ジャンパ線で各デバイスのピンを接続する
+* ラズパイピン配置（参考）出典: [raspberrypi.org](https://www.raspberrypi.org/documentation/usage/gpio/)
+* <img width=640 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/687b129c-a3af-4ca9-8c3a-76dba8b16038>
+* 凡例
+  * LCD: TFTインチ液晶ディスプレイ タッチパネル 240x320 SPI ILI9341
+  * microUSB: マイクロUSB-DIPアダプタ
+  * Touch sw: TTP223 静電容量式 タッチ スイッチ
 
-## 組み立て配線
+| raspi pin no | raspi pin name | device name | device pin |
+| ---: | :--- | :--- | :--- |
+| 21 | GPIO9(SPI0 MISO) | LCD | SDO(MISO) |
+| 12 | GPIO18 | LCD| LED  |
+| 23 | GPIO11(SPI0 SCLK) | LCD | SCK |
+| 19 | GPIO10(SPI0 MOSI) | LCD | SDI(MOSI) |
+| 18 | GPIO24 | LCD | DC |
+| 16 | GPIO23 | LCD | RESET |
+| 24 | GPIO8(SPI0 CS0) | LCD | CS |
+| 14 | Ground | LCD | GND |
+| 17 | 3V3 Power | LCD | VCC |
+| 4| 5VPower | microUSB | VBUS |
+| 6 | Ground | microUSB | GND |
+| 1 | 3V3 Power | Touch sw | VCC |
+| 5 | GPIO3(SCL) | Touch sw | I/O |
+| 9 | Ground | Touch sw | GND |
+
+* マイクロUSB-DIPアダプタのGNDとVBUSはハンダ付けする
+  * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/42d121ee-3a7b-4a5d-bb09-5e8128e6eb5b>
+* TTP223 静電容量式 タッチ スイッチのGND, I/O, VCCはハンダ付けする
+  * <img width=240 src=https://github.com/rsna6ce/weather_radar_lcd/assets/86136223/73bf3fa2-5b76-4783-af07-5b2e6e7c192a>
+
+# 組み立て
 
 # 操作方法
 ## 電源ON
