@@ -69,7 +69,7 @@
    $ sudo apt -y install python3-dev python3-pip libgl1-mesa-dev libopenjp2-7-dev libavcodec-extra58 libavformat58 libswscale5 libgtk-3-dev liblapack3 libatlas-base-dev
    $ python3 -m pip install --upgrade pip
    $ pip3 install opencv-python==4.5.1.48
-   $ pip3 install numpy
+   $ pip3 install -U numpy
    $ sudo apt install python3-selenium
    $ sudo apt install chromium-chromedriver
    $ pip3 install RPI.GPIO
