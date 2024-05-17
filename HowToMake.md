@@ -76,6 +76,10 @@
    $ pip3 install adafruit-circuitpython-rgb-display
    $ pip3 install bs4
    ```
+* もしエラー `ImportError: numpy.core.multiarray failed to import` が出る時はこちらのコマンドも実行してみる
+   ```
+   $ pip3 install -U numpy
+   ```
 ## ソースコード配置と設定
 * 初期ユーザーのhomeなど、任意のディレクトリにソースコードをクローンする
    ```
